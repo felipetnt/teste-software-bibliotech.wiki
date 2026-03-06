@@ -1,1 +1,0 @@
-O sistema Bibliotech tem como objetivo auxiliar no gerenciamento de um acervo literário, permitindo o cadastro e organização de livros, autores, editoras. O sistema facilita a manutenção das informações bibliográficas e o relacionamento entre essas entidades.
