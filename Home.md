@@ -1,0 +1,1 @@
+O sistema BiblioTech tem como objetivo auxiliar na gestão de bibliotecas, permitindo o controle de livros, usuários e empréstimos. O sistema busca facilitar o processo de consulta, empréstimo e devolução de livros, garantindo melhor organização do acervo e controle das atividades da biblioteca.
