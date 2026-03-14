@@ -141,7 +141,7 @@ Um código bem organizado facilita a correção de erros e a implementação de 
 
 ## 3. Metodologia de Validação da Qualidade
 
-A qualidade do sistema será avaliada por meio da execução de testes durante o desenvolvimento.
+A qualidade do sistema será avaliada por meio da execução de testes durante a fase de desenvolvimento.
 
 O processo seguirá as seguintes etapas:
 
