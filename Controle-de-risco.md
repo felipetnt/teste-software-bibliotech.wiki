@@ -93,3 +93,47 @@ Inserir registros com valores numéricos variados (ex: 1, 2, 10, 20, 100, 200) e
 **Referência ao modo de falha:** F10 — Ordenação por coluna numérica usa ordenação lexicográfica
 
 ---
+
+## TF21 — Reenvio de e-mail de confirmação
+
+*Descrição do teste:*  
+Acessar a funcionalidade de reenvio de e-mail de confirmação para uma conta não verificada e verificar que o e-mail é enviado corretamente. Tentar o reenvio múltiplas vezes rapidamente e verificar que há rate limiting aplicado. Tentar reenvio para conta já verificada e verificar que o sistema retorna erro adequado.
+
+*Referência ao modo de falha:* F21 — Reenvio de e-mail de confirmação não funciona
+
+---
+
+## TF22 — Rejeição de token expirado
+
+*Descrição do teste:*  
+Emitir um token JWT com tempo de expiração curto (ex: 5 segundos para fins de teste), aguardar a expiração e realizar uma requisição autenticada. O sistema deve retornar HTTP 401 com mensagem indicando que o token expirou. O cliente deve ser direcionado a renovar o token via refresh token ou reautenticação.
+
+*Referência ao modo de falha:* F22 — Token expirado não é rejeitado pela API
+
+---
+
+## TF23 — Limite de tamanho de arquivo no upload
+
+*Descrição do teste:*  
+Tentar fazer upload de arquivos com tamanhos variados: 4,9 MB (abaixo do limite), 5 MB (exatamente no limite) e 5,1 MB (acima do limite). O sistema deve aceitar os dois primeiros e rejeitar o terceiro com mensagem clara de erro. O teste valida os valores de borda do limite configurado.
+
+*Referência ao modo de falha:* F23 — Upload sem limite de tamanho
+
+---
+
+## TF24 — Busca com caracteres especiais
+
+*Descrição do teste:*  
+Inserir termos de busca contendo caracteres especiais (ex: %, _, *, ?, [, ], \) e verificar que o sistema retorna resultados corretos sem erros 500. Testar também com strings vazias e com apenas espaços. O sistema deve sanitizar e escapar corretamente os parâmetros antes de montar a query.
+
+*Referência ao modo de falha:* F24 — Busca com caracteres especiais retorna erro 500
+
+---
+
+## TF25 — Controle de sessões concorrentes
+
+*Descrição do teste:*  
+Realizar login com o mesmo usuário em dois navegadores diferentes simultaneamente. Verificar o comportamento esperado conforme especificado: bloquear a sessão anterior, manter ambas ou exigir confirmação. O sistema deve manter estado consistente e não permitir comportamentos inesperados por concorrência.
+
+*Referência ao modo de falha:* F25 — Múltiplas sessões simultâneas sem controle
+
