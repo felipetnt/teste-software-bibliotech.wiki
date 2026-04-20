@@ -27,3 +27,25 @@
 | F18 | Autenticação de usuário | API sem rate limiting                                      | Sobrecarga do servidor por requisições automatizadas | Ausência de controle de taxa de requisições        | 7  | 5  | 4  | 140 | Teste de rate limiting de API (TF18)                        |
 | F19 | Emissão de relatório    | Relatório exportado com dados corrompidos                  | Informação errada entregue ao usuário final          | Erro na serialização de dados nulos                | 7  | 3  | 5  | 105 | Teste de relatório com dados nulos no período (TF19)        |
 | F20 | Listagem de dados       | Usuário acessa dados fora de sua permissão                 | Violação de controle de acesso                       | Ausência de verificação de autorização na API      | 10 | 2  | 5  | 100 | Teste de permissão de acesso a dados (TF20)                 |
+
+
+---
+
+## Matriz FMEA — Severidade × Ocorrência
+
+> Os modos de falha são posicionados conforme seus valores de **Severidade** (eixo Y) e **Ocorrência** (eixo X).  
+> A cor de fundo indica a zona de risco.
+
+|               | **Ocorrência baixa (1–3)** | **Ocorrência média (4–6)** | **Ocorrência alta (7–10)** |
+|---------------|:--------------------------:|:--------------------------:|:--------------------------:|
+| **Severidade alta (7–10)**   | **MEDIUM** F03, F07, F16, F18, F22, F29 | **HIGH** F01, F04, F23, F25 | **HIGH** F08 |
+| **Severidade média (4–6)**   | **LOW** F12, F15, F26, F28, F32 | **MEDIUM** F05, F06, F13, F14, F19, F24, F30, F34 | **HIGH** — |
+| **Severidade crítica (9–10)** | **MEDIUM** F09, F20, F27, F31 | **HIGH** — | **HIGH** — |
+
+**Legenda:**
+- LOW **Risco baixo** — RPN ≤ 80: monitorar
+- MEDIUM **Risco médio** — RPN 81–150: planejar ação corretiva
+- HIGH **Risco alto** — RPN > 150: ação imediata necessária
+
+> **Atenção especial:** F01 (RPN 160), F04 (RPN 192), F08 (RPN 168), F11 (RPN 175) e F18 (RPN 140) apresentam os maiores RPNs e devem ser priorizados.
+
