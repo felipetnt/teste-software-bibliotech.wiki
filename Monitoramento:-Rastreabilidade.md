@@ -83,6 +83,11 @@
 | T08 | Upload de imagem de perfil | — | — | — | — | — | C | — |
 | T09 | Logout e invalidação de sessão | C | — | — | — | — | — | — |
 | T10 | Relatório com fuso horário | — | — | — | P | — | — | — |
+| T21 | Listagem vazia exibe mensagem | — | — | A | — | — | — | — |
+| T22 | Upload de arquivo inválido | — | — | — | — | — | C | — |
+| T23 | Relatório com caracteres especiais | — | — | — | P | — | — | — |
+| T24 | Busca sem resultado | — | — | I | — | — | — | I |
+| T25 | Sessão expirada redireciona | I | — | — | — | — | — | — |
 
 
 
@@ -101,3 +106,8 @@
 | TF08 | Paginação com grande volume | — | — | — | — | — | — | — | I | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | TF09 | Isolamento de dados entre usuários | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | TF10 | Ordenação numérica correta | — | — | — | — | — | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF21 | Reenvio de e-mail de confirmação | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF22 | Token expirado rejeitado | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF23 | Limite de tamanho de upload | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF24 | Busca com caracteres especiais | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — |
+| TF25 | Sessão concorrente | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — |
