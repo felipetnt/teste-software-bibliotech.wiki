@@ -78,6 +78,11 @@
 | T03 | Cadastro completo de usuário | — | A | — | — | — | A | — |
 | T04 | Listagem com paginação | — | — | A | — | — | — | A |
 | T05 | Geração de relatório PDF | — | — | — | A | — | — | — |
+| T06 | Envio de notificação por e-mail | — | — | — | — | A | — | — |
+| T07 | Busca com filtros combinados | — | — | I | — | — | — | I |
+| T08 | Upload de imagem de perfil | — | — | — | — | — | C | — |
+| T09 | Logout e invalidação de sessão | C | — | — | — | — | — | — |
+| T10 | Relatório com fuso horário | — | — | — | P | — | — | — |
 
 
 
@@ -91,3 +96,8 @@
 | TF03 | Brute force — bloqueio de conta | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | TF04 | Token pós-logout | — | — | — | I | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | TF05 | E-mail duplicado no cadastro | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF06 | Campos obrigatórios vazios | — | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF07 | Upload de arquivo malicioso | — | — | — | — | — | — | I | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF08 | Paginação com grande volume | — | — | — | — | — | — | — | I | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF09 | Isolamento de dados entre usuários | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF10 | Ordenação numérica correta | — | — | — | — | — | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
