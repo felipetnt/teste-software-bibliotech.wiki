@@ -94,6 +94,51 @@ Inserir registros com valores numéricos variados (ex: 1, 2, 10, 20, 100, 200) e
 
 ---
 
+## TF16 — SQL injection no formulário de login
+
+*Descrição do teste:*  
+Inserir payloads clássicos de SQL injection nos campos de e-mail e senha (ex: ' OR '1'='1, admin'--, '; DROP TABLE users;--). O sistema deve rejeitar as requisições sem executar nenhum comando SQL não autorizado. O teste valida o uso de prepared statements ou ORM com binding de parâmetros.
+
+*Referência ao modo de falha:* F16 — Campos de login vulneráveis a SQL injection
+
+---
+
+## TF17 — XSS no campo de busca
+
+*Descrição do teste:*  
+Inserir payloads XSS no campo de busca (ex: <script>alert('xss')</script>, "><img src=x onerror=alert(1)>). O sistema deve sanitizar a entrada e não executar nenhum script no navegador. O teste valida o escape de saída HTML e a política de Content Security Policy (CSP).
+
+*Referência ao modo de falha:* F17 — Campo de busca vulnerável a XSS
+
+---
+
+## TF18 — Rate limiting de API
+
+*Descrição do teste:*  
+Enviar 100 requisições por minuto para um endpoint sensível (ex: login, cadastro) e verificar que o sistema retorna HTTP 429 (Too Many Requests) após atingir o limite configurado. Verificar que o header Retry-After é retornado e que requisições legítimas são liberadas após o período de cooldown.
+
+*Referência ao modo de falha:* F18 — API sem rate limiting
+
+---
+
+## TF19 — Relatório com dados nulos no período
+
+*Descrição do teste:*  
+Gerar um relatório para um período em que não há dados ou em que alguns campos do registro estão com valor nulo. O sistema deve exibir o relatório normalmente, tratando valores nulos como zero, traço ou "N/A" conforme especificado. Nenhuma exceção ou stack trace deve ser exibido ao usuário.
+
+*Referência ao modo de falha:* F19 — Relatório exportado com dados corrompidos
+
+---
+
+## TF20 — Controle de acesso a dados por permissão
+
+*Descrição do teste:*  
+Autenticar como usuário com perfil de permissão restrita (ex: perfil "visualizador") e tentar acessar via API dados pertencentes a outros usuários ou fora do escopo de sua permissão. Todas as requisições devem retornar HTTP 403 (Forbidden). O teste deve cobrir acesso direto por ID e listagem filtrada.
+
+*Referência ao modo de falha:* F20 — Usuário acessa dados fora de sua permissão
+
+---
+
 ## TF21 — Reenvio de e-mail de confirmação
 
 *Descrição do teste:*  
