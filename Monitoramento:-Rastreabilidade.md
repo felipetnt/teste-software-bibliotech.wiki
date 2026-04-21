@@ -83,6 +83,11 @@
 | T08 | Upload de imagem de perfil | — | — | — | — | — | C | — |
 | T09 | Logout e invalidação de sessão | C | — | — | — | — | — | — |
 | T10 | Relatório com fuso horário | — | — | — | P | — | — | — |
+| T16 | Exportação CSV | — | — | — | P | — | — | — |
+| T17 | Notificação push | — | — | — | — | P | — | — |
+| T18 | Acesso sem autenticação negado | A | — | — | — | — | — | — |
+| T19 | Relatório com dados vazios | — | — | — | I | — | — | — |
+| T20 | Cadastro com e-mail existente | — | A | — | — | — | — | — |
 | T21 | Listagem vazia exibe mensagem | — | — | A | — | — | — | — |
 | T22 | Upload de arquivo inválido | — | — | — | — | — | C | — |
 | T23 | Relatório com caracteres especiais | — | — | — | P | — | — | — |
@@ -106,6 +111,11 @@
 | TF08 | Paginação com grande volume | — | — | — | — | — | — | — | I | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | TF09 | Isolamento de dados entre usuários | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | TF10 | Ordenação numérica correta | — | — | — | — | — | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF16 | SQL injection no login | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF17 | XSS no campo de busca | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF18 | Rate limiting de API | — | — | C | — | — | — | — | C | — | — | — | — | — | — | — | — | — | C | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF19 | Dados corrompidos no relatório | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| TF20 | Controle de acesso a dados | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | TF21 | Reenvio de e-mail de confirmação | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | TF22 | Token expirado rejeitado | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | A | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | TF23 | Limite de tamanho de upload | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — |
