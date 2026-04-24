@@ -93,6 +93,51 @@ Inserir registros com valores numéricos variados (ex: 1, 2, 10, 20, 100, 200) e
 **Referência ao modo de falha:** F10 — Ordenação por coluna numérica usa ordenação lexicográfica
 
 ---
+## TF11 — Consistência do relatório após atualização de dados
+
+*Descrição do teste:*  
+Gerar um relatório, alterar dados relevantes e gerar o relatório novamente imediatamente após. O segundo relatório deve refletir os dados atualizados. Se houver cache, o TTL deve ser inferior a 60 segundos para dados operacionais. O teste valida a política de invalidação de cache.
+
+*Referência ao modo de falha:* F11 — Relatório gerado com dados desatualizados (cache obsoleto)
+
+---
+
+## TF12 — Exportação de PDF com caracteres especiais
+
+*Descrição do teste:*  
+Gerar relatórios PDF com nomes e conteúdos que incluam caracteres acentuados (ç, ã, â, ê, ô, á, é, í, ó, ú), símbolos comuns (/, -, &, @) e caracteres de moeda (R$, €). O arquivo gerado deve ser legível sem caracteres corrompidos ou substituídos por símbolos inválidos.
+
+*Referência ao modo de falha:* F12 — Exportação PDF falha em caracteres especiais
+
+---
+
+## TF13 — Fuso horário correto em relatórios
+
+*Descrição do teste:*  
+Configurar o perfil do usuário com timezone America/Sao_Paulo (UTC-3) e gerar um relatório com dados cujas datas estão armazenadas em UTC. Verificar que as datas exibidas no relatório estão convertidas corretamente para UTC-3. Repetir o teste com usuário configurado em Europe/Lisbon (UTC+1).
+
+*Referência ao modo de falha:* F13 — Relatório de datas exibe fuso horário incorreto
+
+---
+
+## TF14 — Envio de e-mail de confirmação no cadastro
+
+*Descrição do teste:*  
+Realizar o cadastro completo de um novo usuário e verificar, em até 60 segundos, que o e-mail de confirmação foi recebido no endereço informado. O e-mail deve conter link de verificação válido. O teste deve ser executado no ambiente de staging com SMTP real ou serviço de e-mail de teste (ex: Mailtrap).
+
+*Referência ao modo de falha:* F14 — E-mail de confirmação não enviado após cadastro
+
+---
+
+## TF15 — Notificação push com conteúdo vazio
+
+*Descrição do teste:*  
+Disparar notificações push a partir de templates com campos de título e/ou corpo vazios ou nulos. O sistema deve rejeitar o envio de notificações com conteúdo vazio antes do disparo, registrando o erro internamente, e nunca entregar uma notificação vazia ao dispositivo do usuário.
+
+*Referência ao modo de falha:* F15 — Notificação push entregue sem conteúdo
+
+---
+
 
 ## TF16 — SQL injection no formulário de login
 
