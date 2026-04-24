@@ -182,3 +182,46 @@ Realizar login com o mesmo usuário em dois navegadores diferentes simultaneamen
 
 *Referência ao modo de falha:* F25 — Múltiplas sessões simultâneas sem controle
 
+## TF31 — Acesso indevido a relatório por ID na URL
+
+*Descrição do teste:*  
+Enumerar IDs de relatório (ex: /relatorios/1, /relatorios/2, ...) com usuário autenticado sem permissão sobre esses recursos. O sistema deve retornar HTTP 403 ou 404 para todos os IDs que não pertencem ao usuário autenticado. O teste valida a implementação de controle de acesso em nível de objeto.
+
+*Referência ao modo de falha:* F31 — Relatório de outro usuário acessível via ID na URL
+
+---
+
+## TF32 — Notificação push duplicada
+
+*Descrição do teste:*  
+Disparar o mesmo evento de notificação múltiplas vezes em rápida sucessão (ex: duplo clique em botão, requisições paralelas) e verificar que apenas uma notificação push é entregue ao usuário. O teste valida a implementação de idempotência no serviço de notificações (ex: chave de idempotência ou deduplicação).
+
+*Referência ao modo de falha:* F32 — Push duplicado enviado múltiplas vezes
+
+---
+
+## TF33 — Listagem com permissão parcial
+
+*Descrição do teste:*  
+Configurar um usuário com permissão de leitura apenas para um subconjunto de categorias de itens. Verificar que a listagem exibe apenas os itens para os quais o usuário tem permissão, sem misturar itens restritos. O filtro de permissão deve ser aplicado no back-end, não apenas no front-end.
+
+*Referência ao modo de falha:* F33 — Listagem exibe itens sem verificar permissão parcial
+
+---
+
+## TF34 — Campo numérico com entrada de texto
+
+*Descrição do teste:*  
+Inserir strings de texto em campos que esperam valores numéricos (ex: "abc", "doze", "12.34.56") via API diretamente (ignorando validação do front-end). O back-end deve rejeitar a requisição com HTTP 400 e mensagem clara de erro de tipo, sem persistir o valor inválido no banco de dados.
+
+*Referência ao modo de falha:* F34 — Campo numérico aceita string sem erro
+
+---
+
+## TF35 — Relatório com campos nulos
+
+*Descrição do teste:*  
+Inserir registros com campos opcionais nulos e gerar um relatório que inclua esses registros. O sistema deve renderizar o relatório sem lançar exceções, substituindo valores nulos por representação adequada ("—", "0" ou "N/A" conforme especificado). Nenhum stack trace deve ser visível ao usuário.
+
+*Referência ao modo de falha:* F35 — Relatório gerado com campos nulos exibe exceção
+
