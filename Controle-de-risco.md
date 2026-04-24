@@ -226,6 +226,49 @@ Inserir termos de busca contendo caracteres especiais (ex: %, _, *, ?, [, ], \) 
 Realizar login com o mesmo usuário em dois navegadores diferentes simultaneamente. Verificar o comportamento esperado conforme especificado: bloquear a sessão anterior, manter ambas ou exigir confirmação. O sistema deve manter estado consistente e não permitir comportamentos inesperados por concorrência.
 
 *Referência ao modo de falha:* F25 — Múltiplas sessões simultâneas sem controle
+## TF26 — Overflow em campo numérico
+
+*Descrição do teste:*  
+Inserir valores numéricos extremos nos campos do formulário (ex: 99999999999999, -99999999999999, 2147483648 para overflow de inteiro 32-bit) e verificar que o sistema rejeita ou trata adequadamente os valores fora do intervalo permitido, sem erros de banco de dados ou comportamento inesperado.
+
+*Referência ao modo de falha:* F26 — Campo numérico aceita valor muito grande (overflow)
+
+---
+
+## TF27 — Acesso a relatório de outro usuário
+
+*Descrição do teste:*  
+Autenticar como Usuário A, obter o ID de um relatório pertencente ao Usuário B e tentar acessá-lo diretamente via URL (ex: /relatorios/123). O sistema deve retornar HTTP 403 ou 404, sem expor o conteúdo do relatório. O teste valida a verificação de propriedade do recurso (IDOR prevention).
+
+*Referência ao modo de falha:* F27 — Usuário acessa relatório de outro usuário pela URL
+
+---
+
+## TF28 — Envio de e-mail com template inválido
+
+*Descrição do teste:*  
+Disparar o envio de e-mail com um template corrompido, ausente ou com variáveis de substituição indefinidas (ex: {{nome_usuario}} sem valor correspondente). O sistema deve rejeitar o envio antes de disparar o e-mail, registrar o erro internamente e não entregar mensagem ilegível ao usuário.
+
+*Referência ao modo de falha:* F28 — E-mail enviado com template inválido ou corrompido
+
+---
+
+## TF29 — Proteção CSRF em formulários
+
+*Descrição do teste:*  
+Simular uma requisição cross-site forjada para endpoints sensíveis (ex: alteração de senha, exclusão de conta) sem incluir o token CSRF. O sistema deve rejeitar a requisição com HTTP 403. Verificar que o token CSRF é único por sessão e não reutilizável após uso.
+
+*Referência ao modo de falha:* F29 — Formulários sem proteção CSRF
+
+---
+
+## TF30 — Validação de formato de data
+
+*Descrição do teste:*  
+Inserir datas em formatos inválidos (ex: 32/13/2024, 2024-13-32, ontem, 00/00/0000) e datas com formato válido mas semanticamente inválidas (ex: 31 de fevereiro). O sistema deve rejeitar todas as entradas inválidas com mensagem de erro adequada, sem persistir o registro.
+
+*Referência ao modo de falha:* F30 — Campo de data aceita formato inválido
+
 
 ## TF31 — Acesso indevido a relatório por ID na URL
 
