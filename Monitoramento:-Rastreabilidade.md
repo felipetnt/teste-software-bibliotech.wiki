@@ -93,7 +93,11 @@
 | T23 | Relatório com caracteres especiais | — | — | — | P | — | — | — |
 | T24 | Busca sem resultado | — | — | I | — | — | — | I |
 | T25 | Sessão expirada redireciona | I | — | — | — | — | — | — |
-
+| T31 | Timeout de requisição longa | — | — | P | — | — | — | — |
+| T32 | Autenticação dois fatores | P | — | — | — | — | — | — |
+| T33 | Log de ações do usuário | — | — | — | — | — | — | — |
+| T34 | Configurações de privacidade | — | — | — | — | — | — | — |
+| T35 | Dashboard com gráficos | — | — | — | P | — | — | — |
 
 
 
@@ -121,3 +125,8 @@
 | TF23 | Limite de tamanho de upload | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — |
 | TF24 | Busca com caracteres especiais | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — |
 | TF25 | Sessão concorrente | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — |
+| TF31 | Acesso a relatório de outro usuário | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | P | — | — | — | P | — | — | — | — |
+| TF32 | Push duplicado | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — |
+| TF33 | Listagem com permissão parcial | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | P | — | — |
+| TF34 | Campo numérico com string | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P | — |
+| TF35 | Relatório com dados nulos | — | — | — | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | P | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | P |
