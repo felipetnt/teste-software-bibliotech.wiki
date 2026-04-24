@@ -32,7 +32,11 @@
 | F23 | Cadastro de usuário     | Upload sem limite de tamanho                               | Esgotamento de disco ou DoS                          | Ausência de validação de tamanho de arquivo        | 8  | 4  | 4  | 128 | Teste de limite de tamanho de upload (TF23)                 |
 | F24 | Listagem de dados       | Busca com caracteres especiais retorna erro 500            | Falha não tratada exposta ao usuário                 | Ausência de sanitização de parâmetros de busca     | 6  | 4  | 3  | 72  | Teste de busca com caracteres especiais (TF24)              |
 | F25 | Autenticação de usuário | Múltiplas sessões simultâneas sem controle                 | Inconsistência de estado; risco de segurança         | Ausência de gestão de sessões concorrentes         | 6  | 5  | 5  | 150 | Teste de sessão concorrente (TF25)                          |
-
+| F31 | Emissão de relatório    | Relatório de outro usuário acessível via ID na URL         | Quebra de isolamento entre contas                    | IDOR (Insecure Direct Object Reference)            | 10 | 2  | 5  | 100 | Teste de acesso a relatório de outro usuário (TF31)         |
+| F32 | Notificações            | Push duplicado enviado múltiplas vezes                     | Spam ao usuário; degradação da experiência           | Ausência de idempotência no disparo de push        | 4  | 4  | 4  | 64  | Teste de push duplicado (TF32)                              |
+| F33 | Listagem de dados       | Listagem exibe itens sem verificar permissão parcial       | Usuário vê itens restritos mesclados à listagem      | Filtro de permissão não aplicado no back-end       | 8  | 3  | 5  | 120 | Teste de listagem com permissão parcial (TF33)              |
+| F34 | Cadastro de usuário     | Campo numérico aceita string sem erro                      | Dado inválido persistido no banco                    | Ausência de validação de tipo no back-end          | 5  | 5  | 3  | 75  | Teste de campo numérico com string (TF34)                   |
+| F35 | Emissão de relatório    | Relatório gerado com campos nulos exibe exceção            | Erro exposto ao usuário; relatório não é gerado      | Ausência de tratamento de valores nulos na query   | 6  | 4  | 4  | 96  | Teste de relatório com dados nulos (TF35)                   |
 
 ---
 
