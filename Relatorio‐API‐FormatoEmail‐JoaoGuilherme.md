@@ -1,3 +1,4 @@
+```markdown
 # Relatório de Execução de Testes — Validação de E-mail (CT-006)
 
 ### Endpoint testado
