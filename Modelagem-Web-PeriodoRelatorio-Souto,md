@@ -1,0 +1,12 @@
+# Modelagem de Teste Web — Análise de Valor de Borda (Intervalo Mínimo)
+
+**Técnica:** Análise de Valor de Borda (AVB)  
+**ID do Caso:** CT-025  
+**Teste de referência:** T05 / R4 — Intervalo de datas no relatório  
+
+### Fronteira de Filtro de Relatório (Intervalo Mínimo de 1 Dia)
+
+| Borda | Configuração das Datas | Tipo | Comportamento Esperado |
+| :--- | :--- | :--- | :--- |
+| **Limite Mínimo** | Início: 01/06/2026 \| Fim: 01/06/2026 | Válida | Permite processar e gerar o PDF de 1 dia |
+| **Borda Externa** | Início: 01/06/2026 \| Fim: 31/05/2026 | Inválida | Bloqueia a ação e indica erro de período cronológico |
