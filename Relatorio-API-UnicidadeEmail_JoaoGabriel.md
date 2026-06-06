@@ -6,7 +6,7 @@
 ### Resumo Técnico
 O teste de concorrência disparado provou que tentativas de cadastro duplo retornam o status HTTP 409 Conflict de maneira consistente, protegendo o banco contra duplicidade de escopo.
 
-Resultado:
+### Resultado:
 
 {
     "message": "E-mail já cadastrado",
