@@ -1,4 +1,3 @@
-Markdown
 # Modelagem de Teste de API — Particionamento de Equivalência
 
 **Endpoint:** `GET /api/usuarios/{id}/dados_sensiveis`
