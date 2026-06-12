@@ -1,23 +1,37 @@
-#  API de Autenticação - SQL Injection
+ Documentação API SQL Injection
+POST /api/auth/login (Teste de Vulnerabilidade SQL Injection)
 
-Esta API tem como objetivo demonstrar um sistema simples de autenticação de usuários com foco em uma vulnerabilidade de SQL Injection.
+Endpoint de autenticação de usuários.
+Nesta versão, a entrada do usuário pode ser explorada caso não haja tratamento adequado dos parâmetros.
 
-O projeto mostra como a falha acontece e como pode ser corrigida.
+Requisição
 
----
+Headers:
 
-#  Login (POST /api/auth/login)
+Content-Type: application/json
 
-##  Descrição
+Body:
 
-Endpoint responsável pela autenticação de usuários.
-
----
-
-##  Request
-
-```json
 {
   "email": "user@email.com",
   "password": "123456"
+}
+Exemplo de entrada maliciosa (SQL Injection)
+{
+  "email": "' OR 1=1 --",
+  "password": "123"
+}
+Resposta esperada (caso vulnerável)
+200 OK
+{
+  "status": "sucesso",
+  "mensagem": "Login realizado com sucesso",
+  "token": "jwt_token_exemplo"
+}
+Resposta segura (com validação corrigida)
+401 Unauthorized
+{
+  "status": "erro",
+  "mensagem": "Credenciais inválidas",
+  "codigoErro": "LOGIN_INVALIDO"
 }
