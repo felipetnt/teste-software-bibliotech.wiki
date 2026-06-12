@@ -4,7 +4,7 @@
 
 Endpoint de autenticação de usuários. Nesta versão, a entrada do usuário pode ser explorada caso não haja tratamento adequado dos parâmetros.
 
-##  Testes no Postman
+## Postman
 
 Endpoint testado:
 POST /api/auth/login
