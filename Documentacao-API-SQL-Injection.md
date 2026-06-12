@@ -4,6 +4,17 @@
 
 Endpoint de autenticação de usuários.
 
+## Testes no Postman
+
+Endpoint testado:
+POST /api/auth/login
+
+Casos de teste:
+
+- Login válido
+- Login inválido
+- SQL Injection: "' OR 1=1 --"
+
 ---
 
 ## 📥 Requisição
@@ -32,14 +43,3 @@ Content-Type: application/json
   "mensagem": "Login realizado com sucesso",
   "token": "jwt_token_exemplo"
 }
-
-## Testes no Postman
-
-Endpoint testado:
-POST /api/auth/login
-
-Casos de teste:
-
-- Login válido
-- Login inválido
-- SQL Injection: "' OR 1=1 --"
