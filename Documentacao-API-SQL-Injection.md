@@ -1,4 +1,4 @@
-# 📘 Documentação API SQL Injection
+#  Documentação API SQL Injection
 
 ## POST /api/auth/login (Teste de Vulnerabilidade SQL Injection)
 
@@ -6,7 +6,7 @@ Endpoint de autenticação de usuários. Nesta versão, a entrada do usuário po
 
 ---
 
-## 📥 Requisição
+##  Requisição
 
 **Headers:**
 
