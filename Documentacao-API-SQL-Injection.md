@@ -1,19 +1,17 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Modelagem do Teste de API — SQL Injection</h1><h2>POST /api/usuarios/cadastro</h2><p>Particionamento de Equivalência</p><h3>Partições de Equivalência</h3>
-Índice | Partição | Resultado Esperado
--- | -- | --
-P1 | Dados válidos | Cadastro realizado com sucesso
-P2 | Tentativa de SQL Injection | Dados inválidos
+## Documentação da API
 
-<h3>Caso de Teste</h3><p>Request:</p><pre><code class="language-json">{
-  "email": "' OR '1'='1",
-  "senha": "123456"
-}
-</code></pre><p>Resultado esperado:</p><pre><code class="language-json">{
+### Endpoint
+
+POST /api/usuarios/cadastro
+
+Validação responsável por identificar e bloquear tentativas de SQL Injection durante o cadastro de usuários.
+
+### Respostas Mapeadas
+
+#### 400 Bad Request
+
+{
   "status": "erro",
-  "mensagem": "Dados inválidos"
+  "mensagem": "Dados inválidos",
+  "codigoErro": "SQL_INJECTION_DETECTADA"
 }
-</code></pre></body></html><!--EndFragment-->
-</body>
-</html>
