@@ -1,22 +1,20 @@
 #  API de Autenticação - SQL Injection
 
-Esta API demonstra um sistema de autenticação com foco em uma vulnerabilidade de SQL Injection.
+Esta API tem como objetivo demonstrar um sistema simples de autenticação de usuários com foco em uma vulnerabilidade de SQL Injection.
 
-O objetivo é mostrar como a falha acontece e como ela pode ser corrigida.
+O projeto mostra como a falha acontece e como pode ser corrigida.
 
 ---
 
-## Páginas
+#  Login (POST /api/auth/login)
 
-- Login - SQL Injection
-- Registro de usuários
-- Segurança e Correção
+##  Descrição
 
-Login - SQL Injection
+Endpoint responsável pela autenticação de usuários.
 
-# 🔐 Login (POST /api/auth/login)
+---
 
-## 📥 Request
+##  Request
 
 ```json
 {
