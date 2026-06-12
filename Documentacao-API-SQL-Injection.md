@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Modelagem do Teste de API — SQL Injection</h1><h2>POST /api/usuarios/cadastro</h2><h3>Técnica Utilizada</h3><p>Particionamento de Equivalência</p><h3>Partições de Equivalência</h3>
+<!--StartFragment--><html><head></head><body><h1>Modelagem do Teste de API — SQL Injection</h1><h2>POST /api/usuarios/cadastro</h2><p>Particionamento de Equivalência</p><h3>Partições de Equivalência</h3>
 Índice | Partição | Resultado Esperado
 -- | -- | --
 P1 | Dados válidos | Cadastro realizado com sucesso
