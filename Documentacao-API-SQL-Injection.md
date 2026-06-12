@@ -36,3 +36,14 @@ Resposta segura
   "mensagem": "Credenciais inválidas",
   "codigoErro": "LOGIN_INVALIDO"
 }
+
+##  Testes no Postman
+
+Endpoint testado:
+POST /api/auth/login
+
+Casos de teste:
+
+- Login válido
+- Login inválido
+- SQL Injection: "' OR 1=1 --"
