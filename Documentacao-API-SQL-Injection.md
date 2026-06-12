@@ -1,10 +1,39 @@
 #  Documentação API SQL Injection
 
-## POST /api/auth/login (Teste de Vulnerabilidade SQL Injection)
+## POST /api/auth/login
 
-Endpoint de autenticação de usuários. Nesta versão, a entrada do usuário pode ser explorada caso não haja tratamento adequado dos parâmetros.
+Endpoint de autenticação de usuários.
 
-## Postman
+---
+
+## 📥 Requisição
+
+**Headers:**
+Content-Type: application/json
+
+**Body:**
+```json
+{
+  "email": "user@email.com",
+  "password": "123456"
+}
+
+##  Entrada maliciosa (SQL Injection)
+
+```json
+{
+  "email": "' OR 1=1 --",
+  "password": "123"
+}
+
+## Resposta esperada
+{
+  "status": "sucesso",
+  "mensagem": "Login realizado com sucesso",
+  "token": "jwt_token_exemplo"
+}
+
+## Testes no Postman
 
 Endpoint testado:
 POST /api/auth/login
@@ -14,37 +43,3 @@ Casos de teste:
 - Login válido
 - Login inválido
 - SQL Injection: "' OR 1=1 --"
-
----
-
-##  Requisição
-
-**Headers:**
-
-**Body:**
-```json
-{
-  "email": "user@email.com",
-  "password": "123456"
-}
-
-Entrada maliciosa (SQL Injection)
-{
-  "email": "' OR 1=1 --",
-  "password": "123"
-}
-
-Resposta esperada
-{
-  "status": "erro",
-  "mensagem": "Credenciais inválidas",
-  "codigoErro": "LOGIN_INVALIDO"
-}
-
-Resposta segura
-{
-  "status": "erro",
-  "mensagem": "Credenciais inválidas",
-  "codigoErro": "LOGIN_INVALIDO"
-}
-
