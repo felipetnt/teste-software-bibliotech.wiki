@@ -1,35 +1,36 @@
- Documentação API SQL Injection
-POST /api/auth/login (Teste de Vulnerabilidade SQL Injection)
+# 📘 Documentação API SQL Injection
 
-Endpoint de autenticação de usuários.
-Nesta versão, a entrada do usuário pode ser explorada caso não haja tratamento adequado dos parâmetros.
+## POST /api/auth/login (Teste de Vulnerabilidade SQL Injection)
 
-Requisição
+Endpoint de autenticação de usuários. Nesta versão, a entrada do usuário pode ser explorada caso não haja tratamento adequado dos parâmetros.
 
-Headers:
+---
 
-Content-Type: application/json
+## 📥 Requisição
 
-Body:
+**Headers:**
 
+**Body:**
+```json
 {
   "email": "user@email.com",
   "password": "123456"
 }
-Exemplo de entrada maliciosa (SQL Injection)
+
+Entrada maliciosa (SQL Injection)
 {
   "email": "' OR 1=1 --",
   "password": "123"
 }
-Resposta esperada (caso vulnerável)
-200 OK
+
+Resposta esperada
 {
-  "status": "sucesso",
-  "mensagem": "Login realizado com sucesso",
-  "token": "jwt_token_exemplo"
+  "status": "erro",
+  "mensagem": "Credenciais inválidas",
+  "codigoErro": "LOGIN_INVALIDO"
 }
-Resposta segura (com validação corrigida)
-401 Unauthorized
+
+Resposta segura
 {
   "status": "erro",
   "mensagem": "Credenciais inválidas",
