@@ -4,6 +4,17 @@
 
 Endpoint de autenticação de usuários. Nesta versão, a entrada do usuário pode ser explorada caso não haja tratamento adequado dos parâmetros.
 
+##  Testes no Postman
+
+Endpoint testado:
+POST /api/auth/login
+
+Casos de teste:
+
+- Login válido
+- Login inválido
+- SQL Injection: "' OR 1=1 --"
+
 ---
 
 ##  Requisição
@@ -37,13 +48,3 @@ Resposta segura
   "codigoErro": "LOGIN_INVALIDO"
 }
 
-##  Testes no Postman
-
-Endpoint testado:
-POST /api/auth/login
-
-Casos de teste:
-
-- Login válido
-- Login inválido
-- SQL Injection: "' OR 1=1 --"
