@@ -2,184 +2,122 @@
 
 ## 1. Introdução
 
-O Plano de Qualidade do sistema **BiblioTech** tem como objetivo definir critérios para avaliar a qualidade do software durante o desenvolvimento.
+O Plano de Qualidade do sistema **BiblioTech** tem como objetivo definir critérios objetivos e métricas formais para avaliar a qualidade do software durante todo o seu ciclo de desenvolvimento e homologação.
 
 O sistema foi criado para auxiliar no gerenciamento de uma livraria, permitindo o cadastro e consulta de livros, autores e editoras, além da associação entre essas entidades.
 
-Este plano é baseado no modelo de qualidade da **ISO/IEC 25010**, que define características importantes para garantir que um software funcione corretamente, seja confiável e fácil de utilizar.
+Este plano baseia-se nas diretrizes de qualidade da norma **ISO/IEC 25010**, focando em garantir que o software funcione corretamente de acordo com os requisitos estabelecidos, de maneira confiável, ágil e facilmente mantível.
 
 ---
 
-## 2. Atributos de Qualidade Selecionados
+## 2. Atributos de Qualidade Selecionados e Metas SMART
 
-Nem todos os atributos da ISO 25010 são necessários para este projeto. Por isso, foram selecionados os que são mais relevantes para o sistema BiblioTech.
-
-Os atributos escolhidos foram:
-
-- Funcionalidade  
-- Usabilidade  
-- Confiabilidade  
-- Desempenho  
-- Manutenibilidade  
-
-Esses atributos foram escolhidos porque estão diretamente relacionados com o objetivo do sistema, que é permitir o cadastro e a consulta correta de informações sobre livros, autores e editoras.
+Para o escopo do BiblioTech, selecionamos os 5 atributos da ISO 25010 que possuem maior impacto no sucesso do produto e na operação das rotinas de teste. A seguir, detalha-se a justificativa, as metas quantitativas (SMART) e os procedimentos para aferição de cada atributo:
 
 ---
 
-## 2.1 Funcionalidade
+## 2.1 Adequação Funcional (Funcionalidade)
 
 ### Justificativa
+Garantir que o sistema forneça funções que atendam às necessidades declaradas e implícitas do gerenciamento do acervo, executando corretamente o cadastro e a relação de livros, autores e editoras.
 
-A funcionalidade é essencial para garantir que o sistema execute corretamente as operações principais do projeto.
-
-Entre essas operações estão:
-
-- Cadastro de livros  
-- Cadastro de autores  
-- Cadastro de editoras  
-- Associação de autores aos livros  
-- Consulta das informações de livros cadastrados  
-
-Se essas funcionalidades não estiverem funcionando corretamente, o sistema não cumpre seu objetivo principal.
-
-### Metas
-
-- Todos os requisitos funcionais devem ser implementados.  
-- Pelo menos **90% dos testes funcionais** devem ser executados com sucesso.
+### Metas (SMART)
+* **Meta F1**: Alcançar **100% de cobertura** das funcionalidades críticas especificadas nos Requisitos Funcionais (RF1 a RF9) cobertas por testes válidos.
+* **Meta F2**: Obter uma **taxa de aprovação de casos de teste de 100%** para os fluxos principais (caminho feliz) e de no mínimo **95%** para fluxos alternativos e de exceção na etapa de homologação, com **zero defeitos** de severidade crítica ("blocker") sem resolução.
 
 ### Ferramentas e Procedimentos
-
-- Testes manuais baseados nos critérios de aceitação dos requisitos.  
-- Testes automatizados utilizando **JUnit**.
+* Execução e registro sistemático de casos de teste de caixa-preta baseados nos critérios de aceitação em Gherkin.
+* Aferição automatizada de execução de testes de API e testes de integração utilizando JUnit, registrando o percentual de sucesso na build de CI/CD.
 
 ---
 
-## 2.2 Usabilidade
+## 2.2 Usabilidade (Operabilidade e Acessibilidade)
 
 ### Justificativa
+A interface do BiblioTech deve permitir que Bibliotecários e Leitores naveguem e realizem suas ações de forma intuitiva, reduzindo o tempo de operação e a incidência de erros operacionais.
 
-O sistema deve ser simples de utilizar, permitindo que os usuários realizem cadastros e consultas de forma rápida e sem dificuldades.
-
-Uma boa usabilidade facilita o uso do sistema e reduz a chance de erros durante o cadastro de informações.
-
-### Metas
-
-- Usuários devem conseguir cadastrar um livro sem dificuldades.  
-- O tempo médio para realizar um cadastro deve ser **menor que 1 minuto**.
+### Metas (SMART)
+* **Meta U1**: O tempo médio gasto por um operador para cadastrar um livro (inserindo título, ano, selecionando um autor e uma editora existentes) deve ser de no máximo **45 segundos**, medido a partir de testes com um grupo mínimo de 5 usuários.
+* **Meta U2**: Atingir uma **taxa de sucesso de 100% na conclusão das tarefas de busca e consulta de detalhes** (livros, autores e editoras) por usuários comuns sem necessidade de suporte, manual externo ou instruções adicionais.
+* **Meta U3**: Garantir que todos os elementos visuais de texto e controle obedeçam à taxa de contraste mínimo de **4.5:1** para texto normal e **3:1** para texto grande, em conformidade com o padrão de acessibilidade WCAG 2.1 (Nível AA).
 
 ### Ferramentas e Procedimentos
-
-- Testes com usuários.  
-- Observação do uso do sistema durante a execução das tarefas.
+* Testes de observação de tempo de tarefa cronometrados com usuários representativos.
+* Avaliação de contraste de cores e validações de usabilidade usando ferramentas de inspeção de acessibilidade (como Google Lighthouse Acessibilidade ou extensões de contraste de HSL/RGB).
 
 ---
 
-## 2.3 Confiabilidade
+## 2.3 Confiabilidade (Tolerância a Falhas e Maturidade)
 
 ### Justificativa
+O sistema deve proteger a integridade dos dados cadastrados e aplicar as regras de negócio de maneira estrita, impedindo corrupção do banco de dados ou inconsistências de associação.
 
-A confiabilidade garante que os dados cadastrados no sistema estejam corretos e que as regras de negócio sejam respeitadas.
-
-Alguns exemplos dessas regras são:
-
-- Cada livro deve possuir um identificador único.  
-- Um livro deve estar associado a apenas uma editora.  
-- Um livro pode possuir vários autores.
-
-### Metas
-
-- Evitar inconsistências nos dados cadastrados.  
-- Garantir que as regras de negócio sejam sempre respeitadas.
+### Metas (SMART)
+* **Meta C1**: Garantir **100% de integridade referencial** no banco de dados. Nenhuma deleção de editora ou autor associada a livro ativo deve ser processada, devendo exibir erro controlado na tela em **100%** das tentativas.
+* **Meta C2**: Manter a **taxa de falhas inesperadas na API (erros HTTP 500) em menos de 0.5%** sobre o total de requisições de testes disparados nos ciclos de integração contínua.
 
 ### Ferramentas e Procedimentos
-
-- Testes de integração.  
-- Validação das regras de negócio durante os testes.
+* Testes de integração automatizados simulando exclusão concorrente de chaves estrangeiras e verificação de integridade no banco.
+* Coleta de logs de execução e monitoramento de retornos HTTP nas ferramentas de automação de testes.
 
 ---
 
-## 2.4 Desempenho
+## 2.4 Eficiência de Desempenho (Comportamento Temporal)
 
 ### Justificativa
+As consultas no acervo e o processamento de cadastros devem ocorrer de forma fluida, sem latência que prejudique a experiência do usuário, mesmo sob demandas concorrentes moderadas.
 
-O sistema deve responder rapidamente às operações realizadas pelos usuários, principalmente durante cadastros e consultas.
-
-Mesmo com o aumento da quantidade de livros cadastrados, o sistema deve continuar apresentando um desempenho adequado.
-
-### Metas
-
-- Consultas devem retornar resultados rapidamente.  
-- O cadastro de informações deve ocorrer sem atrasos perceptíveis.
+### Metas (SMART)
+* **Meta D1**: O tempo médio de resposta para requisições de consulta na API (métodos GET) deve ser **inferior a 200 ms** para até 20 usuários realizando consultas simultâneas.
+* **Meta D2**: O tempo para que a página web renderize o conteúdo principal legível (Largest Contentful Paint - LCP) deve ser de no máximo **1.5 segundos** sob conexões de banda larga padrão.
 
 ### Ferramentas e Procedimentos
-
-- Testes simples de desempenho.  
-- Medição do tempo de resposta do sistema durante as operações.
+* Testes de desempenho utilizando K6 ou Apache JMeter configurados para disparar requisições em paralelo.
+* Auditoria automatizada de performance web via Google Lighthouse executado localmente ou em ambiente de testes.
 
 ---
 
-## 2.5 Manutenibilidade
+## 2.5 Manutenibilidade (Modificabilidade e Analisabilidade)
 
 ### Justificativa
+A base de código do BiblioTech deve ser limpa, autoexplicativa e extensível, permitindo que a equipe de engenharia identifique bugs e adicione novos recursos rapidamente.
 
-A manutenibilidade está relacionada à facilidade de modificar ou corrigir o sistema no futuro.
-
-Um código bem organizado facilita a correção de erros e a implementação de novas funcionalidades.
-
-### Metas
-
-- Código organizado e bem estruturado.  
-- Utilização de boas práticas de programação.  
-- Comentários nas partes mais importantes do código.
+### Metas (SMART)
+* **Meta M1**: Garantir uma **cobertura de testes unitários mínima de 80%** das classes do back-end.
+* **Meta M2**: Manter a **complexidade ciclomática média inferior a 10** por método do sistema.
+* **Meta M3**: A taxa de **duplicação de código** deve ser mantida em no máximo **5%** de linhas duplicadas em todo o repositório.
 
 ### Ferramentas e Procedimentos
-
-- Revisão de código.  
-- Utilização de controle de versão com **Git**.
+* Integração de ferramentas de cobertura de testes (como JaCoCo para Java ou Jest Coverage para JS) na pipeline.
+* Utilização de analisadores estáticos de código (como SonarQube, ESLint, PMD) executados na esteira Git para bloquear códigos que violem os limites de complexidade ou duplicação.
 
 ---
 
 ## 3. Metodologia de Validação da Qualidade
 
-A qualidade do sistema será avaliada por meio da execução de testes durante a fase de desenvolvimento.
+A validação da qualidade será executada de forma sistemática nas seguintes etapas de desenvolvimento:
 
-O processo seguirá as seguintes etapas:
+1. **Testes Unitários e Estáticos**: Executados a cada commit para verificar as metas de complexidade (M2) e duplicação (M3).
+2. **Pipeline de Integração Contínua**: Execução automática dos testes de API para validar a taxa de erro HTTP 500 (C2) e cobertura funcional (F1 e F2).
+3. **Bateria de Testes Manuais**: Executada antes da liberação para verificar os critérios Gherkin da interface (F1) e a usabilidade visual (U2 e U3).
+4. **Testes de Desempenho Finais**: Executados periodicamente para auditar o tempo de resposta sob concorrência (D1) e o tempo de carregamento da interface (D2).
 
-1. Criação de casos de teste baseados nos requisitos funcionais.  
-2. Execução dos testes no sistema.  
-3. Registro dos resultados obtidos.  
-4. Verificação se as metas de qualidade foram atingidas.
-
-Caso algum teste apresente falha, o erro deverá ser corrigido e o teste executado novamente para garantir que o problema foi resolvido.
+Qualquer desvio das metas estipuladas gerará uma notificação de bug prioritário na fila de correção antes do encerramento da Sprint correspondente.
 
 ---
 
 ## 4. Métodos de Qualidade Utilizados na Indústria
 
-Alguns métodos de avaliação de qualidade são comuns em ambientes profissionais, mas podem não ser totalmente aplicados neste projeto devido a limitações de tempo e recursos.
+Para garantir a aplicação destas metas no fluxo de engenharia moderno, o projeto recomenda o emprego das seguintes tecnologias corporativas:
 
-### Testes Automatizados em Pipeline
+### Pipeline de Integração Contínua (CI)
+A execução automatizada de testes a cada alteração previne regressões.
+* **GitHub Actions** ou **GitLab CI**: Para automação de linting, testes unitários (JUnit) e geração automática de relatórios de cobertura.
 
-Em projetos profissionais, é comum utilizar **integração contínua** para executar testes automaticamente sempre que o código é atualizado.
+### Análise Estática de Código
+Ferramentas dedicadas a verificar a manutenibilidade e a segurança estática da base de código.
+* **SonarQube**: Avalia ativamente a cobertura, duplicação, complexidade e possíveis vulnerabilidades de segurança de maneira visual.
 
-Ferramentas que poderiam ser utilizadas:
-
-- GitHub Actions  
-- Jenkins  
-
-### Testes de Carga
-
-Em sistemas maiores, também são realizados testes simulando muitos usuários utilizando o sistema ao mesmo tempo para verificar se o desempenho continua adequado.
-
-Ferramentas que poderiam ser utilizadas:
-
-- JMeter  
-- Gatling  
-
----
-
-## 5. Conclusão
-
-Este plano de qualidade define critérios para avaliar o funcionamento e a qualidade do sistema **BiblioTech**, utilizando como base o modelo **ISO/IEC 25010**.
-
-Através da definição de testes, metas e métodos de validação, será possível verificar se o sistema atende aos requisitos estabelecidos e garantir que ele funcione corretamente para o gerenciamento do acervo literário.
+### Testes de Carga e Estresse
+Utilização de ferramentas de simulação em ambientes profissionais para testar a escalabilidade do sistema.
+* **k6** ou **JMeter**: Excelentes para criar scripts de tráfego de usuários reais acessando o endpoint do BiblioTech de forma concorrente e medindo a latência sob estresse.

@@ -1,12 +1,39 @@
-# Modelagem de Teste Web — Análise de Valor de Borda (Intervalo Mínimo)
+# Modelagem de Teste Web — Análise de Valor de Borda (Intervalo Mínimo de Relatório)
 
 **Técnica:** Análise de Valor de Borda (AVB)  
 **ID do Caso:** CT-025  
 **Teste de referência:** T05 / R4 — Intervalo de datas no relatório  
+**Modo de falha controlado:** F10 — Interface permite geração de relatório com período cronológico invertido  
 
-### Fronteira de Filtro de Relatório (Intervalo Mínimo de 1 Dia)
+---
 
-| Borda | Configuração das Datas | Tipo | Comportamento Esperado |
-| :--- | :--- | :--- | :--- |
-| **Limite Mínimo** | Início: 01/06/2026 \| Fim: 01/06/2026 | Válida | Permite processar e gerar o PDF de 1 dia |
-| **Borda Externa** | Início: 01/06/2026 \| Fim: 31/05/2026 | Inválida | Bloqueia a ação e indica erro de período cronológico |
+### 1. Tabela de Partições Contíguas
+
+O filtro de período para a geração de relatórios de auditoria exige que a Data Final seja maior ou igual à Data Inicial ([RdN16](file:///c:/Users/User/Desktop/teste-software-bibliotech.wiki/Regras-de-Neg%C3%B3cio-%28RdN%29.md)). Se calcularmos o intervalo como a diferença em dias ($D = \text{Data Final} - \text{Data Inicial}$), temos as seguintes partições:
+
+| Partição | Intervalo de Dias ($D$) | Tipo de Período | Primeiro Valor da Partição | Último Valor da Partição |
+| :--- | :--- | :--- | :--- | :--- |
+| **Partição 1** | ($-\infty$, -1] dias | Inválida (Invertido) | n/a (indefinido) | -1 dia |
+| **Partição 2** | [0, 365] dias | Válida (Padrão de 1 ano) | 0 dias (mesma data) | 365 dias |
+| **Partição 3** | [366, $\infty$) dias | Inválida (Excedido) | 366 dias | n/a (indefinido) |
+
+---
+
+### 2. Tabela de Resultados para Valores Limites (Bordas)
+
+Analisando o comportamento do filtro de datas nas transições de limite de período:
+
+| Valor Limite (Borda) | Configuração das Datas | Intervalo ($D$) | Tipo | Comportamento Esperado na Interface (Resultado) |
+| :--- | :--- | :--- | :--- | :--- |
+| **-1 dia** (Borda Externa - P1) | Início: `01/06/2026`<br>Fim: `31/05/2026` | -1 dia | Inválida | O botão de geração é desabilitado. Exibe mensagem de erro: "A data final deve ser posterior ou igual à data inicial". |
+| **0 dias** (Limite Mínimo - P2) | Início: `01/06/2026`<br>Fim: `01/06/2026` | 0 dias | Válida | Permite processar e gerar com sucesso o arquivo PDF de auditoria referente a 1 dia (01/06/2026). |
+| **1 dia** (Borda Interna - P2) | Início: `01/06/2026`<br>Fim: `02/06/2026` | 1 dia | Válida | Permite processar e gerar com sucesso o arquivo PDF com os dados de ambos os dias selecionados. |
+| **365 dias** (Limite Máximo - P2) | Início: `01/06/2026`<br>Fim: `01/06/2027` | 365 dias | Válida | Permite processar e gerar o PDF anual acumulado. |
+| **366 dias** (Borda Externa - P3) | Início: `01/06/2026`<br>Fim: `02/06/2027` | 366 dias | Inválida | Bloqueia a submissão e exibe o alerta: "O período máximo de consulta do relatório é de 365 dias". |
+
+---
+
+### Passos de Execução
+1. Acessar a página de Relatório de Auditoria do BiblioTech.
+2. Inserir no seletor de datas os valores limites mapeados na tabela acima.
+3. Verificar se a interface valida e bloqueia o envio nas datas com intervalos correspondentes a -1 dia e 366 dias, liberando para 0 e 365 dias.
