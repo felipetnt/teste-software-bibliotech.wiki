@@ -13,3 +13,21 @@ Efetua o cadastro inicial do perfil de acesso no sistema de gerenciamento de ace
   "email": "string",
   "senha": "string"
 }
+
+Respostas da API (Responses)
+201 Created — Conta criada
+
+
+{
+  "status": "sucesso",
+  "mensagem": "Cadastro realizado com sucesso"
+}
+
+400 Bad Request — Senha Fraca
+
+
+{
+  "status": "erro",
+  "mensagem": "A senha não atende aos critérios mínimos de complexidade",
+  "codigoErro": "COMPLEXIDADE_SENHA_INSUBMISSIVEL"
+}
