@@ -5,5 +5,5 @@
 | Condição / Regra | R1 | R2 |
 | :--- | :---: | :---: |
 | C1 — Parâmetro de localização ativo no navegador? | S | N |
-| A1 — Exibir data convertida para o fuso do usuário | ✓ | ✗ |
-| A2 — Exibir data padrão do servidor (UTC) | ✗ | ✓ |
+| A1 — Exibir data convertida para o fuso do usuário | s | n |
+| A2 — Exibir data padrão do servidor (UTC) | n | s |
