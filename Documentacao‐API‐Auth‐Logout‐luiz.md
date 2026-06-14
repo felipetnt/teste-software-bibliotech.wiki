@@ -1,11 +1,17 @@
 # Documentação da API — Invalidação de Sessão (Logout)
 
-* **Endpoint:** `POST /api/auth/logout`  
-* **Descrição:** Adiciona o token utilizado na requisição atual à blacklist do servidor para impedir reutilização criminosa.  
-* **Resposta Esperada ao tentar reusar o token (401 Unauthorized):**
-```json
-{
-  "status": "erro",
-  "mensagem": "Token inválido ou sessão já encerrada",
-  "codigoErro": "TOKEN_REVOGADO_BLACKLIST"
-}
+**Descrição:** Rota responsável por invalidar a sessão ativa do usuário. O token de autenticação utilizado na requisição é adicionado à *blacklist* (lista de revogação) do servidor, garantindo que ele não possa ser reaproveitado para acessos indevidos.
+
+---
+
+##  Detalhes da Requisição
+
+* **Método HTTP:** `POST`
+* **Endpoint:** `/api/auth/logout`
+* **Autenticação:** Obrigatória
+
+### Cabeçalhos (Headers) Necessários
+A requisição exige que o token de acesso seja enviado no formato Bearer.
+
+```http
+Authorization: Bearer <seu_token_jwt_aqui>
