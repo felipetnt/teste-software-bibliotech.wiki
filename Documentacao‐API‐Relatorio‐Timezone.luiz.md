@@ -14,5 +14,3 @@ Para que a conversão dinâmica do horário ocorra, o cliente deve enviar o fuso
 
 ```http
 X-Timezone: America/Sao_Paulo
-
-}
